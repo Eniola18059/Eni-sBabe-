@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Love, Oyindamola ❤️</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-rose: #d4567f;
+            --deep-burgundy: #8b2f47;
+            --soft-cream: #fff8f3;
+            --warm-gold: #d4af37;
+            --text-dark: #2c2c2c;
+            --text-soft: #6b5a5a;
+            --accent-peach: #f4c2a9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fef5f1 0%, #ffe8e0 50%, #ffd5c8 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating musical notes */
+        .music-note {
+            position: fixed;
+            font-size: 24px;
+            color: var(--primary-rose);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: musicFloat 12s infinite;
+        }
+
+        @keyframes musicFloat {
+            0% {
+                transform: translate(0, 100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translate(-50px, -100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Decorative elements */
+        .rose-petal {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(ellipse at center, var(--primary-rose), transparent);
+            border-radius: 50% 0 50% 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: petalFall 15s infinite;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translate(0, -50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translate(100px, 100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .love-letter {
+            background: var(--soft-cream);
+            max-width: 850px;
+            width: 100%;
+            padding: 0;
+            box-shadow: 
+                0 25px 80px rgba(139, 47, 71, 0.15),
+                0 0 0 1px rgba(212, 86, 127, 0.1);
+            animation: fadeInUp 1.2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative top border */
+        .letter-border {
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--deep-burgundy) 0%, 
+                var(--primary-rose) 50%, 
+                var(--deep-burgundy) 100%);
+        }
+
+        /* Header with music icon */
+        .letter-header {
+            padding: 50px 60px 30px 60px;
+            text-align: center;
+            border-bottom: 2px solid rgba(212, 86, 127, 0.1);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+        }
+
+        .music-icon {
+            font-size: 60px;
+            color: var(--primary-rose);
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .letter-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.3s;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .letter-to {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-soft);
+            font-style: italic;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.5s;
+        }
+
+        .name-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--deep-burgundy);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.7s;
+            position: relative;
+        }
+
+        .name-meaning {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--primary-rose);
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.9s;
+        }
+
+        /* Letter content */
+        .letter-content {
+            padding: 50px 60px 60px 60px;
+        }
+
+        .opening {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 35px;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.1s;
+        }
+
+        .love-paragraph {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .love-paragraph:nth-of-type(1) { animation-delay: 1.3s; }
+        .love-paragraph:nth-of-type(2) { animation-delay: 1.5s; }
+        .love-paragraph:nth-of-type(3) { animation-delay: 1.7s; }
+        .love-paragraph:nth-of-type(4) { animation-delay: 1.9s; }
+
+        .highlight {
+            color: var(--primary-rose);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .special-moment {
+            background: linear-gradient(135deg, rgba(244, 194, 169, 0.2), rgba(255, 248, 243, 0.5));
+            border-left: 4px solid var(--warm-gold);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 0 8px 8px 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2.1s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-moment::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 120px;
+            color: rgba(212, 86, 127, 0.1);
+            font-family: Georgia, serif;
+        }
+
+        .special-moment-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep-burgundy);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .special-moment-text {
+            font-size: 1.35rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Music player styled section */
+        .music-dedication {
+            background: linear-gradient(135deg, var(--deep-burgundy), var(--primary-rose));
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(139, 47, 71, 0.3);
+            opacity: 0;
+            animation: fadeIn 1s forwards 2.3s;
+        }
+
+        .music-dedication-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--soft-cream);
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .music-dedication-text {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .song-title {
+            color: var(--warm-gold);
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        /* Interactive button */
+        .reveal-button {
+            display: block;
+            margin: 40px auto;
+            background: transparent;
+            border: 2px solid var(--primary-rose);
+            color: var(--primary-rose);
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reveal-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--primary-rose);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
+        }
+
+        .reveal-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .reveal-button:hover {
+            color: white;
+            border-color: var(--primary-rose);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 86, 127, 0.3);
+        }
+
+        /* Hidden final message */
+        .final-message {
+            display: none;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 248, 243, 0.9));
+            border: 2px solid var(--warm-gold);
+            border-radius: 12px;
+            margin-top: 30px;
+            animation: slideDown 0.8s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .final-message-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-burgundy);
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .final-message-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .hearts-row {
+            text-align: center;
+            margin: 25px 0;
+            font-size: 2rem;
+        }
+
+        /* Signature */
+        .signature-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 86, 127, 0.2);
+            opacity: 0;
+            animation: fadeIn 1s forwards 2.7s;
+        }
+
+        .signature-text {
+            font-size: 1.3rem;
+            color: var(--text-soft);
+            margin-bottom: 15px;
+        }
+
+        .signature-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-burgundy);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .letter-header,
+            .letter-content {
+                padding: 40px 30px;
+            }
+            
+            .name-display {
+                font-size: 3rem;
+            }
+            
+            .love-paragraph {
+                font-size: 1.2rem;
+                line-height: 1.8;
+            }
+            
+            .special-moment {
+                padding: 25px 20px;
+            }
+
+            .music-dedication {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative elements -->
+    <div id="musicNotes"></div>
+    <div id="rosePetals"></div>
+
+    <!-- Main content -->
+    <div class="main-container">
+        <div class="love-letter">
+            <div class="letter-border"></div>
+            
+            <div class="letter-header">
+                <div class="music-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="letter-date">Valentine's Day 2026</div>
+                <div class="letter-to">To my love,</div>
+                <h1 class="name-display">Oyindamola</h1>
+                <p class="name-meaning">"Honey has mixed with wealth"</p>
+            </div>
+
+            <div class="letter-content">
+                <p class="opening">My Beautiful Queen,</p>
+
+                <p class="love-paragraph">
+                    As I sit here thinking about everything we've been through together, I'm overwhelmed with gratitude. You've been my <span class="highlight">rock, my peace, my home</span> through every season of my life.
+                </p>
+
+                <p class="love-paragraph">
+                    When I was at my lowest—when the world felt heavy and the path ahead seemed unclear—<span class="highlight">you stayed</span>. You didn't just stay; you held me up. You believed in me when I struggled to believe in myself. You saw my potential even in my darkest moments.
+                </p>
+
+                <div class="special-moment">
+                    <div class="special-moment-title">What You Mean to Me</div>
+                    <p class="special-moment-text">
+                        You're not just my girlfriend, Oyindamola. You're my partner, my best friend, my biggest cheerleader. You've walked through valleys with me and celebrated every mountain I've climbed. Your loyalty, your love, your unwavering support—these are treasures I don't take for granted.
+                    </p>
+                </div>
+
+                <p class="love-paragraph">
+                    Your name means "honey has mixed with wealth," and that's exactly what you are in my life. You've brought sweetness to my days and richness to my soul. Every moment with you is a blessing, every laugh we share is a treasure, every dream we build together is a promise of our future.
+                </p>
+
+                <div class="music-dedication">
+                    <div class="music-dedication-title">
+                        <i class="fas fa-headphones"></i>
+                        Our Soundtrack
+                    </div>
+                    <p class="music-dedication-text">
+                        I know how much you love Simi's songs, and as I write this, I'm thinking about all those lyrics that perfectly capture what I feel for you. Every melody, every word—they all remind me of us, of this beautiful journey we're on together. <span class="song-title">Our love deserves its own soundtrack</span>, and these songs are just the beginning.
+                    </p>
+                    
+                    <div style="margin-top: 30px; padding: 25px; background: rgba(255, 255, 255, 0.1); border-radius: 12px; backdrop-filter: blur(10px);">
+                        <p style="color: var(--soft-cream); font-size: 1.2rem; margin-bottom: 20px; text-align: center; font-style: normal;">
+                            This one's for you, my love 💕
+                        </p>
+                        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+                            <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px;" src="https://www.youtube.com/embed/I2I_5eraBPo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="love-paragraph">
+                    Thank you for being patient with me. Thank you for loving me through my flaws. Thank you for seeing the best in me and helping me become a better man. <span class="highlight">You make me want to be everything you deserve and more.</span>
+                </p>
+
+                <button class="reveal-button" onclick="revealFinalMessage()">
+                    Click to Read My Promise ❤️
+                </button>
+
+                <div class="final-message" id="finalMessage">
+                    <div class="final-message-title">My Promise to You</div>
+                    <div class="hearts-row">💝 💕 ❤️ 💗 💖</div>
+                    <p class="final-message-text">
+                        I promise to love you fiercely and faithfully, today and always. I promise to support your dreams as you've supported mine. I promise to build a future with you that's filled with joy, laughter, and endless love. 
+                        <br><br>
+                        <span class="highlight">You stood by me at my lowest</span>, and I will spend the rest of my life making sure you never regret that choice. You deserve the world, Oyindamola, and I'm going to spend every day trying to give it to you.
+                        <br><br>
+                        Happy Valentine's Day, my love. Here's to us—forever. 🌹
+                    </p>
+                </div>
+
+                <div class="signature-section">
+                    <p class="signature-text">Forever yours,</p>
+                    <div class="signature-name">Your Love</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create floating musical notes
+        function createMusicNote() {
+            const musicContainer = document.getElementById('musicNotes');
+            const notes = ['♪', '♫', '♬', '♩', '🎵', '🎶'];
+            const note = document.createElement('div');
+            note.classList.add('music-note');
+            note.innerHTML = notes[Math.floor(Math.random() * notes.length)];
+            note.style.left = Math.random() * 100 + 'vw';
+            note.style.animationDelay = Math.random() * 5 + 's';
+            note.style.animationDuration = (Math.random() * 6 + 10) + 's';
+            note.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            
+            musicContainer.appendChild(note);
+
+            setTimeout(() => {
+                note.remove();
+            }, 15000);
+        }
+
+        // Create rose petals
+        function createRosePetal() {
+            const petalContainer = document.getElementById('rosePetals');
+            const petal = document.createElement('div');
+            petal.classList.add('rose-petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDelay = Math.random() * 8 + 's';
+            petal.style.animationDuration = (Math.random() * 5 + 12) + 's';
+            
+            petalContainer.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 18000);
+        }
+
+        // Generate elements
+        setInterval(createMusicNote, 1200);
+        setInterval(createRosePetal, 800);
+
+        // Initial batch
+        for (let i = 0; i < 12; i++) {
+            setTimeout(createMusicNote, i * 400);
+            setTimeout(createRosePetal, i * 600);
+        }
+
+        // Reveal final message with animation
+        function revealFinalMessage() {
+            const finalMessage = document.getElementById('finalMessage');
+            const button = document.querySelector('.reveal-button');
+            
+            if (finalMessage.style.display === 'none' || !finalMessage.style.display) {
+                finalMessage.style.display = 'block';
+                button.style.display = 'none';
+                
+                // Create heart explosion
+                createHeartExplosion();
+                
+                // Smooth scroll
+                setTimeout(() => {
+                    finalMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
+            }
+        }
+
+        // Heart explosion effect
+        function createHeartExplosion() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.animation = `heartExplode ${Math.random() * 2 + 2}s ease-out forwards`;
+                    
+                    const angle = (Math.PI * 2 * i) / 30;
+                    const distance = Math.random() * 200 + 100;
+                    heart.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                    heart.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }, i * 40);
+            }
+        }
+
+        // Add heart explosion animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes heartExplode {
+                0% {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
